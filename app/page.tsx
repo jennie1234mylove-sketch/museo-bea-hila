@@ -679,7 +679,7 @@ export default function Home() {
                   </div>
 
                   <div>
-                    <span><Valido></Valido></span>
+                    <span>Válido</span>
                     <p>Para cualquier dia que quieras.</p>
                   </div>
                 </div>
