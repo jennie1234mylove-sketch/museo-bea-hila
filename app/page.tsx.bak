@@ -1,0 +1,781 @@
+﻿"use client";
+
+import { CSSProperties, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+const loveData = {
+  intro: {
+    kicker: "Tienes una invitaciÃ³n especial",
+    title: "PreparÃ© un universo",
+    titleSecondLine: "solo para ti",
+    text: "Ponte audÃ­fonos, respira un segundo y entra cuando estÃ©s lista. Cada rincÃ³n de este lugar guarda algo de nosotras.",
+    button: "Entrar a nuestro universo â™¡",
+    footer: "Una experiencia hecha con amor por Sofi y Lyn",
+  },
+
+  hero: {
+    eyebrow: "Sofi y Lyn",
+    titleLine1: "Museo de",
+    titleLine2: "Nuestros",
+    highlight: "5 meses",
+    text: "Un pequeÃ±o universo con nuestra historia, nuestros recuerdos, nuestras cartas, nuestra canciÃ³n y una Ãºltima sorpresa hecha solo para ti.",
+    button: "Entrar a nuestra historia â™¡",
+    footer: "Este es nuestro lugar en el universo.",
+    phrase:
+      "Siempre nos elegimos, incluso en las buenas y en las malas.",
+  },
+
+memories: [
+  {
+    number: "01",
+    title: "CÃ³mo empezÃ³",
+    date: "17 FEBRERO 2025",
+    text: "El dÃ­a en que nuestras historias se cruzaron y todo cambiÃ³.",
+    message:
+      "Nos conocimos en el team, dÃ³nde tÃº eras Lookmhee y yo Tangkwa, siempre te creÃ­as la mejor o la mÃ¡s pro, que claramente no eras y siempre flopeabas. Recuerdo que siempre peleabamos de broma, y me caÃ­as malðŸ’œ pero igual me caÃ­as bien. Luego te cambiaste a jennie y tu forma de ser cambio y te volviste mÃ¡s tranquila, al inicio me sorprendiÃ³, luego me acostumbrÃ©. Ya cuando eras Lookmhee te habÃ­a agarrado cariÃ±o, entonces nunca se fue el cariÃ±o que tenÃ­a hacia ti, luego empezamos a hablar y me agradas te aÃºn mÃ¡s y te querÃ­a mÃ¡s, entonces me gustaste y esperaba tus mensajes todo el dÃ­a. Un dÃ­a me pediste ser tu novia y me acuerdo que te quedaste dormida....pero aquÃ­ estamos...ya 5 meses...",
+    image: "/momentos/momento-1.jpg",
+  },
+  {
+    number: "02",
+    title: "Nuestro primer boblocs",
+    date: "NO RECUERDOJEJE",
+    text: "Nervios, risas y una conexiÃ³n que ya se sentÃ­a diferente.",
+    message:
+      "El momento que mÃ¡s me ha gustado es cuando jugamos roblox por primera vez, siempre jugÃ¡bamos free fire y yo odiaba jugar free fire...pero como significaba jugar contigo, entonces lo aceptaba y la terminaba pasando muy bien...pero como me encanta el Roblox, cuando aceptaste jugar fue Ã©pico, aÃºn que eres malÃ­sima en todos los juegos, aÃºn asÃ­ me encanta jugar contigo.",
+    image: "/momentos/momento-2.jpg",
+  },
+  {
+    number: "03",
+    title: "Lo que superamos",
+    date: "MENOS MAL NO MUCHAS",
+    text: "Sobreviviendo...",
+    message:
+      "No hemos tenido ninguna discusiÃ³n tan fuerte, si nos hemos enojado con la otra, no puedo asegurar que nunca vamos a tener alguna discusiÃ³n fuerte, pero me gusta que podamos hablar las cosas, creo logramos comunicarnos bien, puede que nos falte un poco, pero me alegro que podamos ser sinceras con la otra cuando algo nos molesta.",
+    image: "/momentos/momento-3.jpg",
+  },
+  {
+    number: "04",
+    title: "Lo que construimos",
+    date: "HOY Y SIEMPRE",
+    text: "Construimos algo tan nuestro que ya forma parte de quienes somos.",
+    message:
+      "Gracias por cada conversaciÃ³n, cada risa, por cada momento compartido, todo lo que llevamos y hacemos, nos llevan a quÃ© nuestro vÃ­nculo sea mÃ¡s fuerte. Gracias por llegar a mi vida y por convertirte en una parte importante de ella.,",
+    image: "/momentos/momento-4.jpg",
+  },
+],
+
+  reasons: [
+    "Tu voz",
+    "Como me haces sentir segura y que puedo contodo",
+    "Tu paciencia conmigo",
+    "Tu manera de siempre recordar las cosas",
+    "No hay nadie como tÃº ",
+    "La forma en que me apoyas y ecuchas",
+  ],
+
+  letters: [
+    {
+      title: "dudes de ti",
+      text: "Para recordarte lo increÃ­ble que eres.",
+      icon: "ðŸ’Ž",
+      message:
+        "Si algÃºn dÃ­a llegas a dudar de ti, quiero que recuerdes algo que quizÃ¡s a veces puedes llegar a olvidar: eres mucho mÃ¡s de lo que alcanzas a ver. Eres una persona con un corazÃ³n enorme, capaz de hacer sentir bien a quienes te rodean solo siendo tÃº. No dejes que un mal dÃ­a, un error o una inseguridad te hagan creer que vales menos. Yo he tenido suerte de conocerte, y por eso sÃ© que eres fuerte, valientes y muy muy especial. OjalÃ¡ algÃºn dÃ­a puedas mirarte con los mismos ojos con los que te miro yo. Estoy segura de que entonces entenderÃ­as por quÃ© eres tan importante para mÃ­. Y hasta que llegue ese dÃ­a, si alguna vez olvidas cuÃ¡nto vales, dÃ©jame recordartelo las veces que hagan falta.",
+    },
+    {
+      title: "estÃ©s triste",
+      text: "Para recordarte que no estÃ¡s sola.",
+      icon: "â˜ï¸",
+      message:
+        "Si hoy sientes que el mundo pesa demasiado, no olvides que no tienes que cargar con todo tÃº sola. EstÃ¡ bien estar triste, estÃ¡ bien sentir que algunos dÃ­as cuestan mÃ¡s que otros. Eso no te hace dÃ©bil; te hace humana.\n\nQuiero que recuerdes que, incluso en tus dÃ­as mÃ¡s grises, sigues siendo esa persona increÃ­ble que tanto quiero. Un dÃ­a difÃ­cil no define quiÃ©n eres ni borra todo lo bonito que hay en ti.\n\nOjalÃ¡ pudiera abrazarte cada vez que la tristeza aparezca, pero mientras tanto quiero que estas palabras lo hagan por mÃ­: no estÃ¡s sola. AquÃ­ estoy, y voy a seguir aquÃ­, acompaÃ±Ã¡ndote, escuchÃ¡ndote y recordÃ¡ndote que esta tormenta tambiÃ©n va a pasar.\n\nDescansa, respira y sÃ© amable contigo. MaÃ±ana volverÃ¡ a salir el sol, y cuando lo haga, espero que recuerdes que siempre habrÃ¡ alguien que cree profundamente en ti.",
+    },
+    {
+      title: "pienses que no te amo",
+      text: "Deja de creer esas ideas lesitas.",
+      icon: "ðŸ’—",
+      message:
+        "Si algÃºn dÃ­a llegas a pensar que ya no te amo, quiero que leas esto con calma. Si mi amor fuera solo algo pasajero, no creo que estarÃ­amos aquÃ­. QuizÃ¡s no siempre encuentre las palabras perfectas o no siempre sepa demostrarte todo lo que siento, pero eso nunca significarÃ¡ que te quiera menos. Tu eres una persona muy muy importante para mÃ­. Te elegÃ­ cuando todo era fÃ¡cil, y tambiÃ©n te voy a elegir cuando las cosas se compliquen. Porque amarte nunca ha dependido de que todo salga perfecto; ha dependiendo de quiÃ©n eres y del lugar que ocupas en mi corazÃ³n. AsÃ­ que, si alguna vez la duda aparece, no l creas antes que a mÃ­. Porque, incluso cuando no sepa cÃ³mo decirlo, mi corazÃ³n seguirÃ¡ encontrando la misma respuesta: Te amo, te elijo y me siento inmensamente agradecida de tenerte en mi vida.",
+    },
+    {
+      title: "estÃ©s enojada conmigo",
+      text: "No sÃ© quÃ© tan enojada estÃ©s conmigo, pero sÃ­ sÃ© que lo Ãºltimo que quiero es hacerte daÃ±o.",
+      icon: "ðŸ«¶",
+      message:
+        "Lo primero que quiero decirte es que lo siento. Si estÃ¡s leyendo esto, probablemente hice algo que te lastimÃ³, y crÃ©eme cuando te digo que nunca ha sido mi intenciÃ³n.\n\nNo voy a pedirte que dejes de estar enojada ni a decirte que no fue para tanto. Solo quiero que sepas que me importa cÃ³mo te sientes, que quiero entenderte y que, si me equivoquÃ©, harÃ© todo lo posible por repararlo.\n\nEres demasiado importante para mÃ­ como para dejar que el orgullo hable por encima de nosotras.\n\nCuando estÃ©s lista, aquÃ­ voy a estar. Porque prefiero tener una conversaciÃ³n difÃ­cil contigo que perder la oportunidad de seguir construyendo lo nuestro.\n\nY, por si no te lo he dicho suficiente...\n\nLo siento.",
+    },
+  ],
+
+ gallery: [
+  "/fotos/foto-1.jpg",
+  "/fotos/foto-2.jpg",
+  "/fotos/foto-3.jpg",
+  "/fotos/foto-4.jpg",
+  "/fotos/foto-5.jpg",
+  "/fotos/foto-6.jpg",
+  "/fotos/foto-7.jpg",
+  "/fotos/foto-8.jpg",
+  "/fotos/foto-9.jpg",
+  "/fotos/foto-10.jpg",
+  "/fotos/foto-11.jpg",
+  "/fotos/foto-12.jpg",
+],
+
+  music: {
+    eyebrow: "Nuestra banda sonora",
+    title: "Start a war",
+    artist: "JENNIE",
+    text: "â€œOh, if I need do anything for you.â€",
+    audioFile: "/cancion.mp3.mp3",
+  },
+
+  surprise: {
+    eyebrow: "Algo especial",
+    title: "Tu sorpresa final",
+    text: "PreparÃ© una Ãºltima parte para cerrar este recorrido como se merece.",
+    ticketTitle: "Una noche de Roblox en llamadita",
+    ticketSubtitle: "Incluye jueguito, risas, llamada y mucho amor",
+    ticketFooter: "Noche de rolox",
+    modalTitleLine1: "Tengo una invitaciÃ³n",
+    modalTitleLine2: "preparada para ti",
+    passTitle: "Roblox en llamadita",
+    passSubtitle:
+      "Para la persona que convirtiÃ³ mis dÃ­as en un lugar mÃ¡s bonito",
+    finalLetter:
+      "Amor hoy cumplimos 5 meses, estos meses se han pasado volando. No sÃ© si algÃºn dÃ­a voy a encontrar las palabras suficientes para describir todo lo que siento por ti, porque siento que cualquier intento siempre se queda corto. Llegaste a mi vida y sin darme cuenta te convertiste en una parte de ella que hoy no puedo imaginar ausentÃ©. Nunca planeÃ© que alguien significara tanto para mÃ­, pero apareciste tÃº, Y a poco a poco hiciste de mi corazÃ³n un lugar donde siempre tendrÃ­as un espacio.  Gracias por cada conversaciÃ³n, por cada risa, por cada momento que pasamos. Si alguien me hubiera dicho que un dÃ­a podriamos pasar horas conversando con total naturalidad probablemente no lo habrÃ­a creÃ­do. Hoy, esos momentos son algunos de mis favoritos. TambiÃ©n quiero darte las gracias por aguantarme. SÃ© que suena extraÃ±o, pero gracias a eso me enseÃ±an y me doy cuenta cuÃ¡nto significas para mÃ­. Hay momentos en el que tengo miedo de perderte o decepcionarte. AhÃ­ me doy cuenta que no eres solo una persona mÃ¡s en mi vida. Eres tÃº. Y no hay nadie que pueda ocupar el lugar que ocupas en mi corazÃ³n. Admiro tantas cosas de ti que podrÃ­a escribir pÃ¡ginas enteras. Admiro tu forma de ser, tu corazÃ³n, tu manera de ver el mundo y hasta esas pequeÃ±as cosas que quizÃ¡s tÃº ni siquiera no te haces misma. Me hace sentir orgullosa de conocerte. Lo Ãºnico que quiero es que sea feliz quiero estar a tu lado para celebrar tus logros, estar ahi cuando tengas un mal dÃ­a, reÃ­rme contigo por tonterÃ­as, escucharte cuando necesites desahogarte y recordarte, una y otra vez, lo increÃ­ble que eres cuando tÃº no logras verlo.  No quiero que pienses que espero una relaciÃ³n perfecta. No la quiero. Lo que quiero es seguir construyendo contigo, seguir aprendiendo, seguir hablando cuando algo duela, pedirnos perdÃ³n cuando sea necesario y seguir eligiÃ©ndonos cada dÃ­a. Porque eso es lo que siempre harÃ©: elegirte. SegÃºn dÃ­a dudas de cuÃ¡nto significa para mÃ­ vuelve a esta carta. Creo que recuerdes que hubo alguien que encontrÃ³ en tu un hogar. Alguien que aprendiÃ³ que el amor tambiÃ©n es paciencia, comprensiÃ³n, confianza y decisiÃ³n. Alguien que descubriÃ³ que una persona podia devolverle la felicidad a sus dÃ­as solo con estar presente. No sÃ© que nos traerÃ¡ el futuro, pero sÃ­ sÃ© una cosa con absoluta certeza, conocerte ha sido uno de los regalos mÃ¡s bonitos que la vida me ha dado.  Y si pudiera volver al momento en que nuestra vida se cruzaron por primera vez, volverÃ­a a elegir conocerte. VolverÃ­a a vivir cada risa, cada conversaciÃ³n, cada juego, cada leseo. Todas ellas me llevaron hasta este momento donde puedo mirarte con el corazÃ³n lleno y decirte sin ninguna duda.  Gracias por existir. Te amo con todo mi corazÃ³n, mi amorcito. Hoy, maÃ±ana y en cada versiÃ³n de mi vida en la que tengas suerte de encontrarte. Gracias por estos 5 meses, han sido lo mejor.",
+  },
+
+  accepted: {
+    kicker: "InvitaciÃ³n aceptada",
+    titleLine1: "MisiÃ³n cumplida:",
+    titleLine2: "otro recuerdo juntas",
+    text: "La invitaciÃ³n quedÃ³ oficialmente aceptada. Ahora solo falta elegir el juego, entrar a Roblox, hacer llamadita y crear otro recuerdo para este museo.",
+    badges: ["Roblox", "Llamadita", "Risas", "Nosotras"],
+    button: "Cerrar con amor â™¡",
+  },
+};
+
+export default function Home() {
+  const pageRef = useRef<HTMLElement | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  const [entered, setEntered] = useState(false);
+  const [openLetter, setOpenLetter] = useState<string | null>(null);
+  const [openMemory, setOpenMemory] = useState<number | null>(null);
+  const [openChapter, setOpenChapter] = useState<number | null>(null);
+  const [openSurprise, setOpenSurprise] = useState(false);
+  const [dateAccepted, setDateAccepted] = useState(false);
+  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+
+  const selectedLetter = loveData.letters.find(
+    (letter) => letter.title === openLetter
+  );
+
+  const enterExperience = () => {
+    gsap.to(".intro-screen", {
+      opacity: 0,
+      scale: 1.08,
+      duration: 0.9,
+      ease: "power3.inOut",
+      onComplete: () => setEntered(true),
+    });
+  };
+
+  const toggleMusic = async () => {
+    if (!audioRef.current) return;
+
+    if (isMusicPlaying) {
+      audioRef.current.pause();
+      setIsMusicPlaying(false);
+      return;
+    }
+
+    try {
+      await audioRef.current.play();
+      setIsMusicPlaying(true);
+    } catch {
+      setIsMusicPlaying(false);
+      alert(
+        "Agrega el archivo Start a war como public/cancion.mp3 para reproducir la mÃºsica."
+      );
+    }
+  };
+
+  const acceptDate = () => {
+    setDateAccepted(true);
+
+    setTimeout(() => {
+      gsap.fromTo(
+        ".love-rain span",
+        {
+          y: 80,
+          opacity: 0,
+          scale: 0.4,
+          rotate: 0,
+        },
+        {
+          y: -420,
+          opacity: 1,
+          scale: "random(0.8, 1.6)",
+          rotate: "random(-45, 45)",
+          duration: "random(2.4, 4.2)",
+          stagger: 0.035,
+          ease: "power2.out",
+        }
+      );
+    }, 80);
+  };
+
+  const closeSurprise = () => {
+    setOpenSurprise(false);
+    setDateAccepted(false);
+  };
+
+  useGSAP(
+    () => {
+      gsap.from(".nav", {
+        y: -28,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out",
+      });
+
+      gsap.from(".hero-content > *", {
+        y: 44,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.16,
+        ease: "power3.out",
+        delay: 0.2,
+      });
+
+      gsap.from(".heart-universe", {
+        scale: 0.45,
+        opacity: 0,
+        rotate: -12,
+        duration: 1.7,
+        ease: "elastic.out(1, 0.55)",
+        delay: 0.25,
+      });
+
+      gsap.to(".floating", {
+        y: -18,
+        rotate: 4,
+        duration: 2.5,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+
+      gsap.to(".orbit-one", {
+        rotate: 360,
+        duration: 12,
+        repeat: -1,
+        ease: "none",
+      });
+
+      gsap.to(".orbit-two", {
+        rotate: -360,
+        duration: 16,
+        repeat: -1,
+        ease: "none",
+      });
+
+      gsap.to(".particle-heart", {
+        scale: 1.06,
+        duration: 1.7,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+
+      gsap.to(".particle-heart span", {
+        x: "random(-8, 8)",
+        y: "random(-8, 8)",
+        duration: "random(1.2, 2.6)",
+        repeat: -1,
+        yoyo: true,
+        stagger: 0.015,
+        ease: "sine.inOut",
+      });
+
+      gsap.to(".portal", {
+        scaleX: 1.12,
+        scaleY: 0.88,
+        opacity: 0.75,
+        duration: 1.8,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+
+      gsap.to(".particle", {
+        y: -45,
+        x: "random(-18, 18)",
+        opacity: "random(0.25, 0.9)",
+        duration: "random(2.5, 5)",
+        repeat: -1,
+        yoyo: true,
+        stagger: 0.04,
+        ease: "sine.inOut",
+      });
+
+      gsap.utils.toArray<HTMLElement>(".section, .final-section").forEach(
+        (section) => {
+          gsap.from(section, {
+            scrollTrigger: {
+              trigger: section,
+              start: "top 82%",
+              toggleActions: "play none none reverse",
+            },
+            y: 80,
+            opacity: 0,
+            duration: 0.95,
+            ease: "power3.out",
+          });
+        }
+      );
+
+      gsap.utils
+        .toArray<HTMLElement>(".memory-card, .letter-card, .photo-tile")
+        .forEach((card) => {
+          gsap.from(card, {
+            scrollTrigger: {
+              trigger: card,
+              start: "top 88%",
+              toggleActions: "play none none reverse",
+            },
+            y: 34,
+            opacity: 0,
+            scale: 0.94,
+            duration: 0.7,
+            ease: "power3.out",
+          });
+        });
+    },
+    { scope: pageRef }
+  );
+
+  return (
+    <main ref={pageRef} className="love-page">
+      <audio ref={audioRef} src={loveData.music.audioFile} loop preload="auto" />
+
+      {!entered && (
+        <section className="intro-screen">
+          <div className="intro-stars">
+            {Array.from({ length: 28 }).map((_, index) => (
+              <span key={index} />
+            ))}
+          </div>
+
+          <div className="intro-card">
+            <div className="intro-orb">
+              <span>â™¡</span>
+            </div>
+
+            <p className="intro-kicker">{loveData.intro.kicker}</p>
+
+            <h2>
+              {loveData.intro.title}
+              <br />
+              {loveData.intro.titleSecondLine}
+            </h2>
+
+            <p className="intro-text">{loveData.intro.text}</p>
+
+            <button onClick={enterExperience}>{loveData.intro.button}</button>
+
+            <small>{loveData.intro.footer}</small>
+          </div>
+        </section>
+      )}
+
+      <div className="glow glow-pink" />
+      <div className="glow glow-blue" />
+      <div className="glow glow-purple" />
+
+      {Array.from({ length: 60 }).map((_, index) => {
+        const style = {
+          "--x": `${Math.random() * 100}%`,
+          "--y": `${Math.random() * 100}%`,
+          "--delay": `${Math.random() * 4}s`,
+        } as CSSProperties;
+
+        return <span key={index} className="particle" style={style} />;
+      })}
+
+      <nav className="nav">
+        <div className="brand">â™¡ Bea & Hila</div>
+
+        <div className="nav-links">
+          <a href="#inicio">Inicio</a>
+          <a href="#historia">Historia</a>
+          <a href="#cartas">Cartas</a>
+          <a href="#musica">MÃºsica</a>
+          <a href="#sorpresa">Sorpresa</a>
+        </div>
+
+        <button onClick={toggleMusic}>
+          {isMusicPlaying ? "Pausar mÃºsica â™¡" : "MÃºsica â™«"}
+        </button>
+      </nav>
+
+      <section id="inicio" className="hero">
+        <div className="hero-content">
+          <p className="eyebrow">{loveData.hero.eyebrow}</p>
+
+          <h1>
+            {loveData.hero.titleLine1}
+            <br />
+            {loveData.hero.titleLine2}{" "}
+            <span>{loveData.hero.highlight}</span>
+          </h1>
+
+          <p className="hero-text">{loveData.hero.text}</p>
+
+          <p className="hero-phrase">â€œ{loveData.hero.phrase}â€</p>
+
+          <a className="primary-button" href="#historia">
+            {loveData.hero.button}
+          </a>
+        </div>
+
+        <div className="heart-stage">
+          <div className="heart-universe floating">
+            <div className="orbit orbit-one" />
+            <div className="orbit orbit-two" />
+
+            <div className="particle-heart">
+              {Array.from({ length: 90 }).map((_, index) => {
+                const angle = Math.random() * Math.PI * 2;
+                const radius = Math.random();
+
+                const x = 16 * Math.pow(Math.sin(angle), 3) * radius;
+
+                const y =
+                  -(
+                    13 * Math.cos(angle) -
+                    5 * Math.cos(2 * angle) -
+                    2 * Math.cos(3 * angle) -
+                    Math.cos(4 * angle)
+                  ) * radius;
+
+                const style = {
+                  "--heart-x": `${x * 9}px`,
+                  "--heart-y": `${y * 9}px`,
+                  "--heart-delay": `${Math.random() * 2}s`,
+                  "--heart-size": `${3 + Math.random() * 5}px`,
+                } as CSSProperties;
+
+                return <span key={index} style={style} />;
+              })}
+
+              <div className="heart-outline">â™¡</div>
+            </div>
+
+            <div className="portal" />
+          </div>
+
+          <p>{loveData.hero.footer}</p>
+        </div>
+      </section>
+
+      <section id="historia" className="section">
+        <div className="section-title">
+          <p>CapÃ­tulo por capÃ­tulo</p>
+          <h2>Nuestro viaje</h2>
+        </div>
+
+        <div className="memory-grid">
+          {loveData.memories.map((memory, index) => (
+            <button
+              className="memory-card"
+              key={memory.number}
+              onClick={() => setOpenChapter(index)}
+            >
+              <div className="memory-photo-wrap">
+  <img
+    src={memory.image}
+    alt={memory.title}
+    className="memory-photo"
+  />
+  <div className="memory-photo-overlay" />
+  <span className="memory-number-badge">{memory.number}</span>
+</div>
+
+              <h3>{memory.title}</h3>
+              <p>{memory.text}</p>
+              <small>{memory.date}</small>
+              <em>Presiona para leerlo â™¡</em>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="section constellation-section">
+        <div>
+          <p className="eyebrow">Infinitas razones</p>
+          <h2>Cosas que amo de ti</h2>
+          <p className="muted">
+            Cada estrella guarda una razÃ³n por la que eres tan especial.
+          </p>
+        </div>
+
+        <div className="constellation">
+          <div className="center-heart floating">â™¡</div>
+
+          {loveData.reasons.map((reason, index) => (
+            <div className={`reason reason-${index + 1}`} key={reason}>
+              <span>â™¡</span>
+              <p>{reason}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="cartas" className="section">
+        <div className="section-title">
+          <p>Mensajes secretos</p>
+          <h2>Cartas para abrir cuando...</h2>
+        </div>
+
+        <div className="letter-grid">
+          {loveData.letters.map((letter) => (
+            <button
+              className="letter-card"
+              key={letter.title}
+              onClick={() => setOpenLetter(letter.title)}
+            >
+              <span>{letter.icon}</span>
+              <h3>{letter.title}</h3>
+              <p>{letter.text}</p>
+              <small>Abrir carta</small>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section id="musica" className="section music-section">
+        <div>
+          <p className="eyebrow">{loveData.music.eyebrow}</p>
+          <h2>{loveData.music.title}</h2>
+          <p className="muted">
+            {loveData.music.artist} â€” {loveData.music.text}
+          </p>
+        </div>
+
+        <div className="music-player">
+          <div className="album">â™ª</div>
+
+          <div className="wave">
+            {Array.from({ length: 42 }).map((_, index) => (
+              <span key={index} />
+            ))}
+          </div>
+
+          <button onClick={toggleMusic}>{isMusicPlaying ? "âšâš" : "â–¶"}</button>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-title">
+          <p>PequeÃ±os instantes</p>
+          <h2>Nuestro mural de recuerdos</h2>
+        </div>
+
+        <div className="gallery">
+          {loveData.gallery.map((image, index) => (
+            <button
+              className={`photo-tile tile-${index + 1}`}
+              key={image}
+              onClick={() => setOpenMemory(index)}
+            >
+              <img src={image} alt={`Recuerdo ${index + 1} de Sofi y Lyn`} />
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section id="sorpresa" className="final-section">
+        <div>
+          <p className="eyebrow">{loveData.surprise.eyebrow}</p>
+          <h2>{loveData.surprise.title}</h2>
+          <p className="muted">{loveData.surprise.text}</p>
+        </div>
+
+        <div className="ticket floating">
+          <div className="ticket-glow" />
+          <span>Ticket exclusivo</span>
+          <strong>{loveData.surprise.ticketTitle}</strong>
+          <small>{loveData.surprise.ticketSubtitle}</small>
+
+          <div className="ticket-footer">
+            <p>{loveData.surprise.ticketFooter}</p>
+            <b>â™¡</b>
+          </div>
+        </div>
+
+        <button className="primary-button" onClick={() => setOpenSurprise(true)}>
+          Abrir mi sorpresa â™¡
+        </button>
+      </section>
+
+      {openSurprise && (
+        <div className="modal-bg" onClick={closeSurprise}>
+          <div
+            className="surprise-modal final-letter-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button className="modal-close" onClick={closeSurprise}>
+              Ã—
+            </button>
+
+            <div className="surprise-confetti">
+              {Array.from({ length: 24 }).map((_, index) => (
+                <span key={index} />
+              ))}
+            </div>
+
+            {!dateAccepted ? (
+              <>
+                <p className="surprise-kicker">Carta final</p>
+
+                <h3>
+                  {loveData.surprise.modalTitleLine1}
+                  <br />
+                  {loveData.surprise.modalTitleLine2}
+                </h3>
+
+                <div className="golden-ticket">
+                  <div className="golden-ticket-left">
+                    <span>LOVE PASS</span>
+                    <strong>{loveData.surprise.passTitle}</strong>
+                    <small>{loveData.surprise.passSubtitle}</small>
+                  </div>
+
+                  <div className="golden-ticket-right">
+                    <b>â™¡</b>
+                    <p>VIP</p>
+                  </div>
+                </div>
+
+                <div className="final-letter">
+                  {loveData.surprise.finalLetter
+                    .split("\n\n")
+                    .map((paragraph, index) => (
+                      <p key={index}>{paragraph}</p>
+                    ))}
+                </div>
+
+                <div className="surprise-details">
+                  <div>
+                    <span>Incluye</span>
+                    <p>Una noche robloxiana bien kulðŸ¤¤.</p>
+                  </div>
+
+                  <div>
+                    <span>Regla</span>
+                    <p>Tu eliges el juego porque yo no sÃ© ke jugar.</p>
+                  </div>
+
+                  <div>
+                    <span>VÃ¡lido</span>
+                    <p>Para cualquier dÃ­a ke kierasðŸ˜³.</p>
+                  </div>
+                </div>
+
+                <button className="accept-button" onClick={acceptDate}>
+                  Acepto jugar contigo â™¡
+                </button>
+              </>
+            ) : (
+              <div className="accepted-state">
+                <div className="love-rain">
+                  {Array.from({ length: 42 }).map((_, index) => (
+                    <span key={index}>â™¡</span>
+                  ))}
+                </div>
+
+                <div className="accepted-heart">â™¡</div>
+
+                <p className="surprise-kicker">{loveData.accepted.kicker}</p>
+
+                <h3>
+                  {loveData.accepted.titleLine1}
+                  <br />
+                  {loveData.accepted.titleLine2}
+                </h3>
+
+                <p className="accepted-text">{loveData.accepted.text}</p>
+
+                <div className="accepted-badges">
+                  {loveData.accepted.badges.map((badge) => (
+                    <span key={badge}>{badge}</span>
+                  ))}
+                </div>
+
+                <button className="accept-button" onClick={closeSurprise}>
+                  {loveData.accepted.button}
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {openMemory !== null && (
+        <div className="modal-bg" onClick={() => setOpenMemory(null)}>
+          <div className="memory-modal photo-modal" onClick={(e) => e.stopPropagation()}>
+            <button onClick={() => setOpenMemory(null)}>Ã—</button>
+
+            <img
+              src={loveData.gallery[openMemory]}
+              alt={`Recuerdo ${openMemory + 1} de Bea y Hila`}
+            />
+
+            <p>Un pedacito de nuestra historia</p>
+          </div>
+        </div>
+      )}
+
+      {openChapter !== null && (
+        <div className="modal-bg" onClick={() => setOpenChapter(null)}>
+          <div className="chapter-modal" onClick={(e) => e.stopPropagation()}>
+            <button onClick={() => setOpenChapter(null)}>Ã—</button>
+
+            <p>{loveData.memories[openChapter].date}</p>
+            <h3>{loveData.memories[openChapter].title}</h3>
+
+            <div>
+              {loveData.memories[openChapter].message
+                .split("\n\n")
+                .map((paragraph, index) => (
+                  <span key={index}>{paragraph}</span>
+                ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {openLetter && (
+        <div className="modal-bg" onClick={() => setOpenLetter(null)}>
+          <div className="letter-modal" onClick={(e) => e.stopPropagation()}>
+            <button onClick={() => setOpenLetter(null)}>Ã—</button>
+
+            <p>Para cuando {openLetter}...</p>
+
+            <h3>QuerÃ­a que leyeras esto</h3>
+
+            <div className="letter-text">
+              {selectedLetter?.message.split("\n\n").map((paragraph, index) => (
+                <span key={index}>{paragraph}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </main>
+  );
+}

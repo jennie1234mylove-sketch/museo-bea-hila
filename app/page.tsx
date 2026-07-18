@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { CSSProperties, useRef, useState } from "react";
 import gsap from "gsap";
@@ -14,47 +14,47 @@ const loveData = {
     titleSecondLine: "solo para ti",
     text: "Ponte audífonos, respira un segundo y entra cuando estés lista. Cada rincón de este lugar guarda algo de nosotras.",
     button: "Entrar a nuestro universo ♡",
-    footer: "Una experiencia hecha con amor por Bea para Hila",
+    footer: "Una experiencia hecha con amor por Sofi y Lyn",
   },
 
   hero: {
-    eyebrow: "Bea para Hila",
+    eyebrow: "Sofi y Lyn",
     titleLine1: "Museo de",
     titleLine2: "Nuestros",
-    highlight: "3 Años",
+    highlight: "5 meses",
     text: "Un pequeño universo con nuestra historia, nuestros recuerdos, nuestras cartas, nuestra canción y una última sorpresa hecha solo para ti.",
     button: "Entrar a nuestra historia ♡",
     footer: "Este es nuestro lugar en el universo.",
     phrase:
-      "Nos perdimos para protegernos, pero nos encontramos porque nunca dejamos de elegirnos.",
+      "Siempre nos elegimos, incluso en las buenas y en las malas.",
   },
 
 memories: [
   {
     number: "01",
     title: "Cómo empezó",
-    date: "22 ABRIL 2023",
+    date: "17 FEBRERO 2025",
     text: "El día en que nuestras historias se cruzaron y todo cambió.",
     message:
-      "Conocerte fue una de esas cosas que cambian una vida sin que uno se dé cuenta al principio. Poco a poco te convertiste en alguien indispensable para mí. Lo que vivimos fue intenso, lleno de emociones, aprendizajes, risas, lágrimas y momentos que me marcaron profundamente. Hubo días en los que sentí que podía con todo solo porque estabas ahí, y otros en los que el miedo a perderte me rompió por dentro. Aun así, si pudiera volver atrás, volvería a conocerte una y mil veces, porque amarte y tenerte en mi vida ha sido una de las experiencias más bonitas que he vivido.",
+      "Nos conocimos en el team, donde tú eras Lookmhee y yo Tangkwa, siempre te creías la mejor o la más pro, que claramente no eras y siempre flopeabas. Recuerdo que siempre peleabamos de broma, y me caías mal💗 pero igual me caías bien. Luego te cambiaste a jennie y tu forma de ser cambio y te volviste más tranquila, al inicio me sorprendió, luego me acostumbré. Ya cuando eras Lookmhee te había agarrado cariño, entonces nunca se fue el cariño que tenía hacia ti, luego empezamos a hablar y me agradas te aún más y te quería más, entonces me gustaste y esperaba tus mensajes todo el día. Un día me pediste ser tu novia y me acuerdo que te quedaste dormida....pero aquí estamos...ya 5 meses...",
     image: "/momentos/momento-1.jpg",
   },
   {
     number: "02",
-    title: "Nuestra primera llamada",
-    date: "14 DICIEMBRE 2023",
+    title: "Nuestro primer boblocs",
+    date: "NO RECUERDOJEJE",
     text: "Nervios, risas y una conexión que ya se sentía diferente.",
     message:
-      "Todavía recuerdo nuestra primera llamada. Las dos estábamos tan nerviosas que casi ninguna quería hablar. Había silencios, risas tímidas y muchas ganas de decir cosas que no salían por los nervios. Hoy, cuando pienso en eso, no puedo evitar sonreír. Ahora podemos hablar durante horas con total naturalidad, como si siempre hubiera sido así. Es una de mis partes favoritas de nuestra historia, porque demuestra que la confianza no apareció de un día para otro; la fuimos construyendo juntas, conversación tras conversación, hasta convertir esos nervios en la tranquilidad de sentir que estamos en casa cuando nos escuchamos.",
+      "El momento que más me ha gustado es cuando jugamos roblox por primera vez, siempre jugábamos free fire y yo odiaba jugar free fire...pero como significaba jugar contigo, entonces lo aceptaba y la terminaba pasando muy bien...pero como me encanta el Roblox, cuando aceptaste jugar fue épico, aún que eres malísima en todos los juegos, aún así me encanta jugar contigo.",
     image: "/momentos/momento-2.jpg",
   },
   {
     number: "03",
     title: "Lo que superamos",
-    date: "MUCHAS LOL",
-    text: "Sobrevivimos a la distancia, al miedo y a las palabras que dolieron, eligiendo el perdón antes que el orgullo.",
+    date: "MENOS MAL NO MUCHAS",
+    text: "Sobreviviendo...",
     message:
-      "Las dificultades nunca fueron fáciles para nosotras. Hubo momentos en los que el miedo, los malentendidos y el dolor parecían más fuertes que todo lo demás. Hubo lágrimas, silencios y días en los que pensamos que quizá no habría un después. Pero, incluso en nuestros peores momentos, siempre hubo algo que nos empujó a intentar entendernos. Aprendimos que amar también es tener conversaciones difíciles, reconocer los propios errores, pedir perdón y elegir quedarse cuando todavía vale la pena luchar por el vínculo que hemos construido.",
+      "No hemos tenido ninguna discusión tan fuerte, si nos hemos enojado con la otra, no puedo asegurar que nunca vamos a tener alguna discusión fuerte, pero me gusta que podamos hablar las cosas, creo logramos comunicarnos bien, puede que nos falte un poco, pero me alegro que podamos ser sinceras con la otra cuando algo nos molesta.",
     image: "/momentos/momento-3.jpg",
   },
   {
@@ -63,27 +63,27 @@ memories: [
     date: "HOY Y SIEMPRE",
     text: "Construimos algo tan nuestro que ya forma parte de quienes somos.",
     message:
-      "Si hay algo que esta historia me ha enseñado, es que las personas más importantes no son las que nunca se equivocan, sino las que, incluso después de las tormentas, siguen eligiendo quedarse y construir contigo.\n\nGracias por cada conversación, por cada risa, por cada momento compartido y también por cada dificultad que superamos juntas, porque todas ellas hicieron que nuestro vínculo fuera más fuerte. Gracias por llegar a mi vida y por convertirte en una parte tan importante de ella.\n\nNo sé qué nos deparará el futuro, pero sí sé que conocerte ha sido uno de los regalos más bonitos que la vida me ha dado. Y, mientras podamos seguir caminando juntas, siempre elegiré cuidar lo que hemos construido, porque tú siempre serás alguien profundamente especial para mí.",
+      "Gracias por cada conversación, cada risa, por cada momento compartido, todo lo que llevamos y hacemos, nos llevan a qué nuestro vínculo sea más fuerte. Gracias por llegar a mi vida y por convertirte en una parte importante de ella.,",
     image: "/momentos/momento-4.jpg",
   },
 ],
 
   reasons: [
-    "Tu risa ilumina mis días",
-    "Tu manera de siempre recordar las cosas",
+    "Tu voz",
+    "Como me haces sentir segura y que puedo contodo",
     "Tu paciencia conmigo",
-    "La forma en que me apoyas y escuchas",
-    "Cómo me haces sentir segura y que puedo con todo",
+    "Tu manera de siempre recordar las cosas",
     "No hay nadie como tú",
+    "La forma en que me apoyas y ecuchas",
   ],
 
   letters: [
     {
       title: "dudes de ti",
       text: "Para recordarte lo increíble que eres.",
-      icon: "💎",
+      icon: "💗",
       message:
-        "Si algún día vuelves a dudar de ti, quiero que recuerdes algo que quizá a veces olvidas: eres mucho más de lo que alcanzas a ver. Eres una persona con un corazón enorme, capaz de hacer sentir bien a quienes te rodean solo siendo tú.\n\nNo dejes que un mal día, un error o una inseguridad te hagan creer que vales menos. Yo he tenido la suerte de conocerte de verdad, y por eso sé que eres fuerte, valiente y profundamente especial.\n\nOjalá algún día puedas mirarte con los mismos ojos con los que yo te miro. Estoy segura de que entonces entenderías por qué eres tan importante para mí.\n\nY hasta que llegue ese día, si alguna vez olvidas cuánto vales, déjame recordártelo las veces que haga falta.",
+        "Si algún dí­a llegas a dudar de ti, quiero que recuerdes algo que quizás a veces puedes llegar a olvidar: eres mucho más de lo que alcanzas a ver. Eres una persona con un corazón enorme, capaz de hacer sentir bien a quienes te rodean solo siendo tú. No dejes que un mal dí­a, un error o una inseguridad te hagan creer que vales menos. Yo he tenido suerte de conocerte, y por eso sé que eres fuerte, valientes y muy muy especial. Ojalá algún día puedas mirarte con los mismos ojos con los que te miro yo. Estoy segura de que entonces entenderí­as por qué eres tan importante para mí­. Y hasta que llegue ese dí, si alguna vez olvidas cuánto vales, déjame recordartelo las veces que hagan falta.",
     },
     {
       title: "estés triste",
@@ -94,15 +94,15 @@ memories: [
     },
     {
       title: "pienses que no te amo",
-      text: "Mi dramática hermosa, deja de creer esas ideas lesitas.",
+      text: "Deja de creer esas ideas lesitas.",
       icon: "💗",
       message:
-        "Si algún día llegas a pensar que ya no te amo, quiero que leas esto con calma.\n\nSi mi amor hubiera sido pasajero, no habría resistido todo lo que vivimos. No habría permanecido después de las dificultades, de los silencios, de los miedos ni de las lágrimas. Pero aquí sigue.\n\nQuizá no siempre encuentre las palabras perfectas o no siempre sepa demostrarte todo lo que siento, pero eso nunca significará que te quiera menos.\n\nTú eres una persona profundamente importante para mí. Te elegí cuando todo era fácil, y también te elegí cuando las cosas se complicaron. Porque amarte nunca ha dependido de que todo salga perfecto; ha dependido de quién eres y del lugar que ocupas en mi corazón.\n\nAsí que, si alguna vez la duda aparece, no le creas antes que a mí.\n\nPorque, incluso cuando no sepa cómo decirlo, mi corazón seguirá encontrando la misma respuesta:\n\nTe quiero, te elijo y me siento inmensamente agradecida de tenerte en mi vida.",
+        "Si algún día llegas a pensar que ya no te amo, quiero que leas esto con calma. Si mi amor fuera solo algo pasajero, no creo que estaríamos aquí. Quizás no siempre encuentre las palabras perfectas o no siempre sepa demostrarte todo lo que siento, pero eso nunca significará que te quiera menos. Tu eres una persona muy muy importante para mí. Te elegí cuando todo era fácil, y también te voy a elegir cuando las cosas se compliquen. Porque amarte nunca ha dependido de que todo salga perfecto; ha dependiendo de quién eres y del lugar que ocupas en mi corazón. Así que, si alguna vez la duda aparece, no la creas antes que a mí. Porque, incluso cuando no sepa cómo decirlo, mi corazón seguirá encontrando la misma respuesta: Te amo, te elijo y me siento inmensamente agradecida de tenerte en mi vida.",
     },
     {
       title: "estés enojada conmigo",
       text: "No sé qué tan enojada estés conmigo, pero sí sé que lo último que quiero es hacerte daño.",
-      icon: "🫶",
+      icon: "💜",
       message:
         "Lo primero que quiero decirte es que lo siento. Si estás leyendo esto, probablemente hice algo que te lastimó, y créeme cuando te digo que nunca ha sido mi intención.\n\nNo voy a pedirte que dejes de estar enojada ni a decirte que no fue para tanto. Solo quiero que sepas que me importa cómo te sientes, que quiero entenderte y que, si me equivoqué, haré todo lo posible por repararlo.\n\nEres demasiado importante para mí como para dejar que el orgullo hable por encima de nosotras.\n\nCuando estés lista, aquí voy a estar. Porque prefiero tener una conversación difícil contigo que perder la oportunidad de seguir construyendo lo nuestro.\n\nY, por si no te lo he dicho suficiente...\n\nLo siento.",
     },
@@ -125,9 +125,9 @@ memories: [
 
   music: {
     eyebrow: "Nuestra banda sonora",
-    title: "Die For You",
-    artist: "The Weeknd",
-    text: "“Even though we're going through it.”",
+    title: "Start a war",
+    artist: "JENNIE",
+    text: "Oh, if I need do anything for you.",
     audioFile: "/cancion.mp3.mp3",
   },
 
@@ -137,14 +137,14 @@ memories: [
     text: "Preparé una última parte para cerrar este recorrido como se merece.",
     ticketTitle: "Una noche de Roblox en llamadita",
     ticketSubtitle: "Incluye jueguito, risas, llamada y mucho amor",
-    ticketFooter: "Válido para cuando quieras escaparte conmigo un ratito",
+    ticketFooter: "Noche de rolox",
     modalTitleLine1: "Tengo una invitación",
     modalTitleLine2: "preparada para ti",
     passTitle: "Roblox en llamadita",
     passSubtitle:
       "Para la persona que convirtió mis días en un lugar más bonito",
     finalLetter:
-      "No sé si algún día voy a encontrar las palabras suficientes para describir todo lo que siento por ti, porque siento que cualquier intento siempre se queda corto.\n\nLlegaste a mi vida sin hacer ruido y, sin darme cuenta, te convertiste en una parte de ella que hoy no puedo imaginar ausente. Nunca planeé que alguien significara tanto para mí, pero apareciste tú, y poco a poco hiciste de mi corazón un lugar donde siempre tendrías un espacio.\n\nGracias por cada conversación, por cada risa, por cada llamada, incluso por aquella primera en la que las dos estábamos tan nerviosas que casi no hablábamos. Si alguien me hubiera dicho que un día podríamos pasar horas conversando con total naturalidad, probablemente no lo habría creído. Hoy, esos momentos son algunos de mis favoritos.\n\nTambién quiero darte las gracias por las dificultades. Sé que suena extraño, pero fueron ellas las que me enseñaron cuánto significas para mí. Hubo momentos en los que tuve miedo de perderte, momentos en los que pensé que quizá nuestra historia había terminado, y descubrí un dolor que jamás había sentido. Fue ahí cuando entendí que no eras una persona más en mi vida. Eras tú. Y no había nadie que pudiera ocupar el lugar que ocupabas en mi corazón.\n\nCuando volvimos a encontrarnos, no solo recuperé a alguien importante. Recuperé una parte de mí que sentía perdida. Volvió la calma, volvieron las ganas de sonreír y volví a sentir que el mundo tenía color. Desde entonces comprendí que tu presencia tiene una forma muy especial de hacerme sentir en casa.\n\nAdmiro tantas cosas de ti que podría escribir páginas enteras. Admiro tu forma de ser, tu corazón, tu manera de ver el mundo y hasta esas pequeñas cosas que quizá tú ni siquiera notas de ti misma. Me haces sentir orgullosa de conocerte.\n\nLo único que quiero es que seas feliz. Quiero estar a tu lado para celebrar tus logros, abrazarte cuando tengas un mal día, reírme contigo por tonterías, escucharte cuando necesites desahogarte y recordarte, una y otra vez, lo increíble que eres cuando tú no logres verlo.\n\nNo quiero que pienses que espero una relación perfecta. No la quiero. Lo que quiero es seguir construyendo contigo, seguir aprendiendo, seguir hablando cuando algo duela, seguir pidiéndonos perdón cuando sea necesario y seguir eligiéndonos cada día.\n\nPorque eso es lo que siempre haré: elegirte.\n\nSi algún día dudas de cuánto significas para mí, vuelve a esta carta. Quiero que recuerdes que hubo alguien que encontró en ti un hogar. Alguien que aprendió que el amor también es paciencia, comprensión, confianza y decisión. Alguien que descubrió que una persona podía devolverle el color a los días con solo estar presente.\n\nNo sé qué nos traerá el futuro, pero sí sé una cosa con absoluta certeza: conocerte ha sido uno de los regalos más bonitos que la vida me ha dado.\n\nY si pudiera volver al momento en que nuestras vidas se cruzaron por primera vez, volvería a elegir conocerte. Volvería a vivir cada risa, cada llamada, cada conversación, incluso las dificultades, porque todas ellas me llevaron hasta este momento, donde puedo mirarte con el corazón lleno y decirte, sin ninguna duda:\n\nGracias por existir.\n\nTe quiero con todo mi corazón, mi amor. Hoy, mañana y en cada versión de mi vida en la que tenga la suerte de encontrarte.\n\nY después de todo esto, después de cada palabra y cada recuerdo, quiero invitarte a algo muy nuestro:\n\n¿Jugamos Roblox en llamadita?\n\nQuiero que sea como esas veces en las que el mundo se vuelve chiquitito y solo existimos nosotras dos, riéndonos, molestándonos, hablando de cualquier cosa y creando otro recuerdo más para guardar aquí.\n\nNo tiene que ser perfecto ni planeado. Solo quiero compartir ese momento contigo, escucharte, jugar juntas y sentir otra vez esa tranquilidad bonita de tenerte cerca, aunque sea a través de una pantalla.\n\nAsí que esta es mi invitación oficial:\n\nUna llamadita.\nRoblox.\nNosotras.\nY otro recuerdo más para nuestro museo.",
+      "Amor hoy cumplimos 5 meses, estos meses se han pasado volando. No sé si algún día voy a encontrar las palabras suficientes para describir todo lo que siento por ti, porque siento que cualquier intento siempre se queda corto. Llegaste a mi vida y sin darme cuenta te convertiste en una parte de ella que hoy no puedo imaginar ausente. Nunca planeé que alguien significara tanto para mí, pero apareciste tú, Y a poco a poco hiciste de mi corazón un lugar donde siempre tendrías un espacio.  Gracias por cada conversación, por cada risa, por cada momento que pasamos. Si alguien me hubiera dicho que un día podriamos pasar horas conversando con total naturalidad probablemente no lo habría creído. Hoy, esos momentos son algunos de mis favoritos. También quiero darte las gracias por aguantarme. Sé que suena extraño, pero gracias a eso me enseñan y me doy cuenta cuánto significas para mí. Hay momentos en el que tengo miedo de perderte o decepcionarte. Ahí me doy cuenta que no eres solo una persona más en mi vida. Eres tú. Y no hay nadie que pueda ocupar el lugar que ocupas en mi corazón. Admiro tantas cosas de ti que podría escribir páginas enteras. Admiro tu forma de ser, tu corazón, tu manera de ver el mundo y hasta esas pequeñas cosas que quizás tú ni siquiera no te haces misma. Me hace sentir orgullosa de conocerte. Lo único que quiero es que sea feliz quiero estar a tu lado para celebrar tus logros, estar ahi cuando tengas un mal día, reírme contigo por tonterías, escucharte cuando necesites desahogarte y recordarte, una y otra vez, lo increíble que eres cuando tú no logras verlo.  No quiero que pienses que espero una relación perfecta. No la quiero. Lo que quiero es seguir construyendo contigo, seguir aprendiendo, seguir hablando cuando algo duela, pedirnos perdón cuando sea necesario y seguir eligiéndonos cada día. Porque eso es lo que siempre haré: elegirte. Según día dudas de cuánto significa para mí vuelve a esta carta. Creo que recuerdes que hubo alguien que encontró en tu un hogar. Alguien que aprendió que el amor también es paciencia, comprensión, confianza y decisión. Alguien que descubrió que una persona podia devolverle la felicidad a sus días solo con estar presente. No sé que nos traerá el futuro, pero sí sé una cosa con absoluta certeza, conocerte ha sido uno de los regalos más bonitos que la vida me ha dado.  Y si pudiera volver al momento en que nuestra vida se cruzaron por primera vez, volvería a elegir conocerte. Volvería a vivir cada risa, cada conversación, cada juego, cada leseo. Todas ellas me llevaron hasta este momento donde puedo mirarte con el corazón lleno y decirte sin ninguna duda.  Gracias por existir. Te amo con todo mi corazón, mi amorcito. Hoy, mañana y en cada versión de mi vida en la que tengas suerte de encontrarte. Gracias por estos 5 meses, han sido lo mejor.",
   },
 
   accepted: {
@@ -198,7 +198,7 @@ export default function Home() {
     } catch {
       setIsMusicPlaying(false);
       alert(
-        "Agrega el archivo Die For You como public/cancion.mp3 para reproducir la música."
+        "Agrega el archivo Start a war como public/cancion.mp3 para reproducir la música."
       );
     }
   };
@@ -372,7 +372,7 @@ export default function Home() {
 
           <div className="intro-card">
             <div className="intro-orb">
-              <span>♡</span>
+             <span>♡</span>
             </div>
 
             <p className="intro-kicker">{loveData.intro.kicker}</p>
@@ -407,13 +407,13 @@ export default function Home() {
       })}
 
       <nav className="nav">
-        <div className="brand">♡ Bea & Hila</div>
+        <div className="brand">♡ Sofi y Lyn </div>
 
         <div className="nav-links">
           <a href="#inicio">Inicio</a>
           <a href="#historia">Historia</a>
           <a href="#cartas">Cartas</a>
-          <a href="#musica">Música</a>
+            <a href="#musica">Música</a>
           <a href="#sorpresa">Sorpresa</a>
         </div>
 
@@ -472,7 +472,7 @@ export default function Home() {
                 return <span key={index} style={style} />;
               })}
 
-              <div className="heart-outline">♡</div>
+             <div className="heart-outline">♡</div>
             </div>
 
             <div className="portal" />
@@ -487,7 +487,6 @@ export default function Home() {
           <p>Capítulo por capítulo</p>
           <h2>Nuestro viaje</h2>
         </div>
-
         <div className="memory-grid">
           {loveData.memories.map((memory, index) => (
             <button
@@ -508,7 +507,7 @@ export default function Home() {
               <h3>{memory.title}</h3>
               <p>{memory.text}</p>
               <small>{memory.date}</small>
-              <em>Presiona para leerlo ♡</em>
+                       <em>Presiona para leerlo ♡</em>
             </button>
           ))}
         </div>
@@ -562,7 +561,7 @@ export default function Home() {
           <p className="eyebrow">{loveData.music.eyebrow}</p>
           <h2>{loveData.music.title}</h2>
           <p className="muted">
-            {loveData.music.artist} — {loveData.music.text}
+              {loveData.music.artist} — {loveData.music.text}
           </p>
         </div>
 
@@ -584,7 +583,6 @@ export default function Home() {
           <p>Pequeños instantes</p>
           <h2>Nuestro mural de recuerdos</h2>
         </div>
-
         <div className="gallery">
           {loveData.gallery.map((image, index) => (
             <button
@@ -592,7 +590,7 @@ export default function Home() {
               key={image}
               onClick={() => setOpenMemory(index)}
             >
-              <img src={image} alt={`Recuerdo ${index + 1} de Bea y Hila`} />
+              <img src={image} alt={`Recuerdo ${index + 1} de Sofi y Lyn`} />
             </button>
           ))}
         </div>
@@ -613,7 +611,7 @@ export default function Home() {
 
           <div className="ticket-footer">
             <p>{loveData.surprise.ticketFooter}</p>
-            <b>♡</b>
+           <b>♡</b>
           </div>
         </div>
 
@@ -672,28 +670,29 @@ export default function Home() {
                 <div className="surprise-details">
                   <div>
                     <span>Incluye</span>
-                    <p>Roblox, llamada, risas y un ratito solo para nosotras.</p>
+                    <p>Una noche robloxiana bien kul🤤.</p>
                   </div>
 
                   <div>
                     <span>Regla</span>
-                    <p>Tú eliges el juego y yo pongo las ganas de estar contigo.</p>
+                    <p>Tu eliges el juego porque yo no sé ke jugar.</p>
                   </div>
 
                   <div>
-                    <span>Válido</span>
-                    <p>Para cualquier día en que quieras que nos encontremos en nuestro mundito.</p>
+                    <span><Valido></Valido></span>
+                    <p>Para cualquier dia que quieras.</p>
                   </div>
                 </div>
 
                 <button className="accept-button" onClick={acceptDate}>
-                  Acepto jugar contigo ♡
+                       Acepto jugar contigo ♡
                 </button>
               </>
             ) : (
               <div className="accepted-state">
                 <div className="love-rain">
-                  {Array.from({ length: 42 }).map((_, index) => (
+                
+                 {Array.from({ length: 42 }).map((_, index) => (
                     <span key={index}>♡</span>
                   ))}
                 </div>
@@ -728,11 +727,12 @@ export default function Home() {
       {openMemory !== null && (
         <div className="modal-bg" onClick={() => setOpenMemory(null)}>
           <div className="memory-modal photo-modal" onClick={(e) => e.stopPropagation()}>
-            <button onClick={() => setOpenMemory(null)}>×</button>
+                <button onClick={() => setOpenMemory(null)}>×</button>
+
 
             <img
               src={loveData.gallery[openMemory]}
-              alt={`Recuerdo ${openMemory + 1} de Bea y Hila`}
+              alt={`Recuerdo ${openMemory + 1} de Sofi y Lyn`}
             />
 
             <p>Un pedacito de nuestra historia</p>
